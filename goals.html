@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цели и Задачи - AI Tools Hub</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #64748b;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #e2e8f0;
+            --success-color: #16a34a;
+            --warning-color: #f59e0b;
+            --danger-color: #dc2626;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #1d4ed8);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .task-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s ease;
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-item:hover {
+            background-color: #f8fafc;
+        }
+
+        .task-item.completed {
+            background-color: #f0fdf4;
+            border-left: 4px solid var(--success-color);
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: #64748b;
+        }
+
+        .task-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            margin-right: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .task-checkbox.checked {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+            color: white;
+        }
+
+        .task-checkbox.checked::after {
+            content: '✓';
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 1rem;
+        }
+
+        .task-date {
+            font-size: 0.8rem;
+            color: var(--secondary-color);
+            margin-left: 1rem;
+        }
+
+        .add-task-form {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .add-task-form input {
+            flex: 1;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+        }
+
+        .btn.secondary {
+            background: #f1f5f9;
+            color: #333;
+            border: 1px solid var(--border-color);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), #10b981);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--secondary-color);
+        }
+
+        .empty-state h3 {
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .add-task-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🎯 Цели и Задачи</h1>
+            <p class="subtitle">Достигайте своих целей вместе с AI Tools Hub</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Статистика -->
+        <div class="stats">
+            <div class="stat-card">
+                <span class="stat-number" id="total-tasks">0</span>
+                <div class="stat-label">Всего задач</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="completed-tasks">0</span>
+                <div class="stat-label">Выполнено</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="pending-tasks">0</span>
+                <div class="stat-label">Осталось</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="completion-rate">0%</span>
+                <div class="stat-label">Прогресс</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Форма добавления задачи -->
+        <div class="card">
+            <h2>➕ Добавить новую цель</h2>
+            <form class="add-task-form" id="add-task-form">
+                <input type="text" id="task-input" placeholder="Введите вашу цель или задачу..." required>
+                <button type="submit" class="btn">Добавить цель</button>
+            </form>
+        </div>
+
+        <!-- Список задач -->
+        <div class="card">
+            <h2>📋 Мои цели</h2>
+            <div style="margin-bottom: 1rem; display: flex; gap: 1rem; align-items: center;">
+                <button onclick="filterTasks('all')" class="btn secondary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Все</button>
+                <button onclick="filterTasks('pending')" class="btn secondary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Текущие</button>
+                <button onclick="filterTasks('completed')" class="btn secondary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Выполненные</button>
+                <button onclick="clearCompleted()" class="btn secondary" style="padding: 0.5rem 1rem; font-size: 0.9rem; color: var(--danger-color); border-color: var(--danger-color);">Очистить выполненные</button>
+            </div>
+            
+            <ul class="task-list" id="task-list">
+                <!-- Задачи будут добавляться здесь -->
+            </ul>
+            
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <h3>🎯 У вас пока нет целей</h3>
+                <p>Добавьте свою первую цель, чтобы начать путь к успеху!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Инициализация базы данных задач
+        function initTasks() {
+            const tasks = JSON.parse(localStorage.getItem('aiToolsTasks')) || [];
+            if (tasks.length === 0) {
+                // Создаем примеры задач
+                const exampleTasks = [
+                    {
+                        id: 1,
+                        text: 'Прочитать книгу по искусственному интеллекту',
+                        completed: false,
+                        createdAt: new Date().toISOString(),
+                        completedAt: null
+                    },
+                    {
+                        id: 2,
+                        text: 'Пройти онлайн-курс по машинному обучению',
+                        completed: false,
+                        createdAt: new Date().toISOString(),
+                        completedAt: null
+                    },
+                    {
+                        id: 3,
+                        text: 'Создать свой первый ИИ-проект',
+                        completed: false,
+                        createdAt: new Date().toISOString(),
+                        completedAt: null
+                    }
+                ];
+                localStorage.setItem('aiToolsTasks', JSON.stringify(exampleTasks));
+            }
+        }
+
+        // Получение задач
+        function getTasks() {
+            return JSON.parse(localStorage.getItem('aiToolsTasks')) || [];
+        }
+
+        // Сохранение задач
+        function saveTasks(tasks) {
+            localStorage.setItem('aiToolsTasks', JSON.stringify(tasks));
+        }
+
+        // Добавление задачи
+        function addTask(text) {
+            const tasks = getTasks();
+            const newTask = {
+                id: Date.now(),
+                text: text,
+                completed: false,
+                createdAt: new Date().toISOString(),
+                completedAt: null
+            };
+            tasks.push(newTask);
+            saveTasks(tasks);
+            renderTasks();
+            updateStats();
+        }
+
+        // Переключение статуса задачи
+        function toggleTask(id) {
+            const tasks = getTasks();
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.completed = !task.completed;
+                task.completedAt = task.completed ? new Date().toISOString() : null;
+                saveTasks(tasks);
+                renderTasks();
+                updateStats();
+            }
+        }
+
+        // Удаление задачи
+        function deleteTask(id) {
+            const tasks = getTasks();
+            const filteredTasks = tasks.filter(t => t.id !== id);
+            saveTasks(filteredTasks);
+            renderTasks();
+            updateStats();
+        }
+
+        // Очистка выполненных задач
+        function clearCompleted() {
+            const tasks = getTasks();
+            const filteredTasks = tasks.filter(t => !t.completed);
+            saveTasks(filteredTasks);
+            renderTasks();
+            updateStats();
+        }
+
+        // Фильтрация задач
+        let currentFilter = 'all';
+
+        function filterTasks(filter) {
+            currentFilter = filter;
+            renderTasks();
+        }
+
+        // Рендеринг задач
+        function renderTasks() {
+            const tasks = getTasks();
+            const taskList = document.getElementById('task-list');
+            const emptyState = document.getElementById('empty-state');
+            
+            let filteredTasks = tasks;
+            
+            if (currentFilter === 'pending') {
+                filteredTasks = tasks.filter(t => !t.completed);
+            } else if (currentFilter === 'completed') {
+                filteredTasks = tasks.filter(t => t.completed);
+            }
+
+            if (filteredTasks.length === 0) {
+                taskList.innerHTML = '';
+                emptyState.style.display = 'block';
+            } else {
+                emptyState.style.display = 'none';
+                taskList.innerHTML = filteredTasks.map(task => `
+                    <li class="task-item ${task.completed ? 'completed' : ''}">
+                        <div class="task-checkbox ${task.completed ? 'checked' : ''}" onclick="toggleTask(${task.id})"></div>
+                        <span class="task-text">${task.text}</span>
+                        <span class="task-date">${formatDate(task.createdAt)}</span>
+                    </li>
+                `).join('');
+            }
+        }
+
+        // Обновление статистики
+        function updateStats() {
+            const tasks = getTasks();
+            const total = tasks.length;
+            const completed = tasks.filter(t => t.completed).length;
+            const pending = total - completed;
+            const completionRate = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+            document.getElementById('total-tasks').textContent = total;
+            document.getElementById('completed-tasks').textContent = completed;
+            document.getElementById('pending-tasks').textContent = pending;
+            document.getElementById('completion-rate').textContent = completionRate + '%';
+            
+            const progressFill = document.getElementById('progress-fill');
+            progressFill.style.width = completionRate + '%';
+        }
+
+        // Форматирование даты
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ru-RU', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        }
+
+        // Обработчик формы
+        document.getElementById('add-task-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const input = document.getElementById('task-input');
+            const text = input.value.trim();
+            
+            if (text) {
+                addTask(text);
+                input.value = '';
+            }
+        });
+
+        // Инициализация
+        initTasks();
+        renderTasks();
+        updateStats();
+    </script>
+</body>
+</html>
